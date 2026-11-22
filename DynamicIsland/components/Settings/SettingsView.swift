@@ -1812,7 +1812,7 @@ struct Downloads: View {
                     }
                 }
 
-                Text(style.rawValue)
+                Text(style.localizedName)
                     .font(.caption)
                     .fontWeight(.medium)
                     .lineLimit(2)
@@ -2261,7 +2261,7 @@ private struct HUDAndOSDSettingsView: View {
                         Toggle("Interactive (Drag to Change)", isOn: $verticalHUDInteractive)
                         Picker("Material", selection: $verticalHUDMaterial) {
                             ForEach(availableVerticalMaterials, id: \.self) { material in
-                                Text(material.rawValue).tag(material)
+                                Text(material.localizedName).tag(material)
                             }
                         }
 
@@ -2271,7 +2271,7 @@ private struct HUDAndOSDSettingsView: View {
                                     "Glass mode",
                                     selection: $verticalHUDLiquidGlassCustomizationMode,
                                     items: Array(LockScreenGlassCustomizationMode.allCases)
-                                ) { $0.rawValue }
+                                ) { $0.localizedName }
 
                                 if verticalHUDLiquidGlassCustomizationMode == .customLiquid {
                                     VStack(alignment: .leading, spacing: 6) {
@@ -2466,14 +2466,14 @@ private struct ExternalDisplayIntegrationsSection: View {
     private var providerStatusText: String {
         switch thirdPartyDDCProvider {
         case .betterDisplay:
-            if ddcProviderRunning { return "Running" }
-            if betterDisplayManager.isDetected { return "Not running" }
-            return "Not detected"
+            if ddcProviderRunning { return String(localized: "Running") }
+            if betterDisplayManager.isDetected { return String(localized: "Not running") }
+            return String(localized: "Not detected")
         case .lunar:
-            if lunarManager.isConnected { return "Connected" }
-            if ddcProviderRunning { return "Running" }
-            if lunarManager.isDetected { return "Not running" }
-            return "Not detected"
+            if lunarManager.isConnected { return String(localized: "Connected") }
+            if ddcProviderRunning { return String(localized: "Running") }
+            if lunarManager.isDetected { return String(localized: "Not running") }
+            return String(localized: "Not detected")
         }
     }
 
@@ -2495,23 +2495,23 @@ private struct ExternalDisplayIntegrationsSection: View {
         switch thirdPartyDDCProvider {
         case .betterDisplay:
             if !betterDisplayManager.isDetected {
-                return "Install [BetterDisplay](https://betterdisplay.pro) to control external display brightness (and optional volume) through Atoll's HUD."
+                return String(localized: "Install [BetterDisplay](https://betterdisplay.pro) to control external display brightness (and optional volume) through Atoll's HUD.")
             }
             if !ddcProviderRunning {
-                return "BetterDisplay is installed but not currently running. Launch BetterDisplay to enable integration."
+                return String(localized: "BetterDisplay is installed but not currently running. Launch BetterDisplay to enable integration.")
             }
-            return "BetterDisplay OSD events will be routed through Atoll's active HUD style. Brightness is always routed; volume is routed when external volume control listener is enabled below. Make sure BetterDisplay's OSD integration is enabled in Settings › Application › Integration."
+            return String(localized: "BetterDisplay OSD events will be routed through Atoll's active HUD style. Brightness is always routed; volume is routed when external volume control listener is enabled below. Make sure BetterDisplay's OSD integration is enabled in Settings › Application › Integration.")
         case .lunar:
             if !lunarManager.isDetected {
-                return "Install [Lunar](https://lunar.fyi) to control external display brightness, contrast, and optional volume through Atoll's HUD via DDC."
+                return String(localized: "Install [Lunar](https://lunar.fyi) to control external display brightness, contrast, and optional volume through Atoll's HUD via DDC.")
             }
             if !ddcProviderRunning {
-                return "Lunar is installed but not currently running. Launch Lunar to enable integration."
+                return String(localized: "Lunar is installed but not currently running. Launch Lunar to enable integration.")
             }
             if lunarManager.isConnected {
-                return "Connected to Lunar's DDC socket. Brightness and contrast adjustments are shown through Atoll's HUD; volume follows when external volume control listener is enabled below."
+                return String(localized: "Connected to Lunar's DDC socket. Brightness and contrast adjustments are shown through Atoll's HUD; volume follows when external volume control listener is enabled below.")
             }
-            return "Lunar is running but the socket connection is not yet established. It will connect automatically."
+            return String(localized: "Lunar is running but the socket connection is not yet established. It will connect automatically.")
         }
     }
 
@@ -5202,7 +5202,7 @@ struct Appearance: View {
                     let columns = [GridItem(.adaptive(minimum: 90), spacing: 12)]
                     LazyVGrid(columns: columns, spacing: 12) {
                         appIconCard(
-                            title: "Default",
+                            title: String(localized: "Default"),
                             image: defaultAppIconImage(),
                             isSelected: selectedAppIconID == nil
                         ) {
@@ -6440,7 +6440,7 @@ extension LockScreenSettings {
 
     @ViewBuilder
     private func variantSlider(
-        title: String,
+        title: LocalizedStringKey,
         value: Binding<Double>,
         currentValue: Int,
         isEnabled: Bool,
@@ -6469,7 +6469,7 @@ extension LockScreenSettings {
 }
 
 private struct LockScreenIconStyleCard: View {
-    let title: String
+    let title: LocalizedStringKey
     let systemImage: String
     let isSelected: Bool
     let action: () -> Void
@@ -7766,7 +7766,7 @@ struct TimerSettings: View {
 
     private func selectCustomTimerSound() {
         let panel = NSOpenPanel()
-        panel.title = "Select Timer Sound"
+        panel.title = String(localized: "Select Timer Sound")
         panel.allowedContentTypes = [.audio]
         panel.allowsMultipleSelection = false
         panel.canChooseDirectories = false
@@ -8634,16 +8634,16 @@ struct ClipboardSettings: View {
         let interval = Date().timeIntervalSince(date)
 
         if interval < 60 {
-            return "Just now"
+            return String(localized: "Just now")
         } else if interval < 3600 {
             let minutes = Int(interval / 60)
-            return "\(minutes)m ago"
+            return String(localized: "\(minutes)m ago")
         } else if interval < 86400 {
             let hours = Int(interval / 3600)
-            return "\(hours)h ago"
+            return String(localized: "\(hours)h ago")
         } else {
             let days = Int(interval / 86400)
-            return "\(days)d ago"
+            return String(localized: "\(days)d ago")
         }
     }
 }
@@ -8812,16 +8812,16 @@ struct ScreenAssistantSettings: View {
         let interval = Date().timeIntervalSince(date)
 
         if interval < 60 {
-            return "Just now"
+            return String(localized: "Just now")
         } else if interval < 3600 {
             let minutes = Int(interval / 60)
-            return "\(minutes)m ago"
+            return String(localized: "\(minutes)m ago")
         } else if interval < 86400 {
             let hours = Int(interval / 3600)
-            return "\(hours)h ago"
+            return String(localized: "\(hours)h ago")
         } else {
             let days = Int(interval / 86400)
-            return "\(days)d ago"
+            return String(localized: "\(days)d ago")
         }
     }
 }
@@ -9029,7 +9029,7 @@ struct CustomOSDSettings: View {
                 Section {
                     Picker("Material", selection: $osdMaterial) {
                         ForEach(availableOSDMaterials, id: \.self) { material in
-                            Text(material.rawValue).tag(material)
+                            Text(material.localizedName).tag(material)
                         }
                     }
                     .settingsHighlight(id: highlightID("Material"))
@@ -9043,7 +9043,7 @@ struct CustomOSDSettings: View {
                                 "Glass mode",
                                 selection: $osdLiquidGlassCustomizationMode,
                                 items: Array(LockScreenGlassCustomizationMode.allCases)
-                            ) { $0.rawValue }
+                            ) { $0.localizedName }
 
                             if osdLiquidGlassCustomizationMode == .customLiquid {
                                 VStack(alignment: .leading, spacing: 6) {
@@ -9066,7 +9066,7 @@ struct CustomOSDSettings: View {
 
                     Picker("Icon & Progress Color", selection: $osdIconColorStyle) {
                         ForEach(OSDIconColorStyle.allCases, id: \.self) { style in
-                            Text(style.rawValue).tag(style)
+                            Text(style.localizedName).tag(style)
                         }
                     }
                     .settingsHighlight(id: highlightID("Icon & Progress Color"))

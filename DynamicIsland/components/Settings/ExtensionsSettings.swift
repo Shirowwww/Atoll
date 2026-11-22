@@ -307,7 +307,7 @@ private struct ExtensionEntryRow: View {
                     Text("Status:")
                         .font(.caption.weight(.semibold))
                         .foregroundStyle(.secondary)
-                    Text(entry.status.rawValue.capitalized)
+                    Text(entry.status.localizedName)
                         .font(.caption)
                         .padding(.horizontal, 8)
                         .padding(.vertical, 2)
@@ -317,11 +317,11 @@ private struct ExtensionEntryRow: View {
                 }
                 
                 if let grantedAt = entry.grantedAt {
-                    infoRow(label: "Granted", value: formatDate(grantedAt))
+                    infoRow(label: String(localized: "Granted"), value: formatDate(grantedAt))
                 }
                 
                 if let lastActivity = entry.lastActivityAt {
-                    infoRow(label: "Last Activity", value: formatDate(lastActivity))
+                    infoRow(label: String(localized: "Last Activity"), value: formatDate(lastActivity))
                 }
                 
                 if let deniedReason = entry.lastDeniedReason {

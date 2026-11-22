@@ -1152,14 +1152,14 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         let focusSubmenu = NSMenu(title: "Focus")
 
         let withoutDevTools = NSMenuItem(
-            title: "Use without DevTools",
+            title: String(localized: "Use without DevTools"),
             action: #selector(selectFocusWithoutDevTools),
             keyEquivalent: ""
         )
         withoutDevTools.target = self
 
         let useDevTools = NSMenuItem(
-            title: "Use DevTools",
+            title: String(localized: "Use DevTools"),
             action: #selector(selectFocusUseDevTools),
             keyEquivalent: ""
         )
@@ -1178,14 +1178,14 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         let accessibilitySubmenu = NSMenu(title: "Accessibility")
 
         let requestAccessibility = NSMenuItem(
-            title: "Request Accessibility Access",
+            title: String(localized: "Request Accessibility Access"),
             action: #selector(requestAccessibilityAccess),
             keyEquivalent: ""
         )
         requestAccessibility.target = self
 
         let openAccessibility = NSMenuItem(
-            title: "Open Accessibility Settings",
+            title: String(localized: "Open Accessibility Settings"),
             action: #selector(openAccessibilitySettings),
             keyEquivalent: ""
         )
@@ -1201,21 +1201,21 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         let permissionsSubmenu = NSMenu(title: "Permissions")
 
         let requestFullDisk = NSMenuItem(
-            title: "Request Full Disk Access",
+            title: String(localized: "Request Full Disk Access"),
             action: #selector(requestFullDiskAccess),
             keyEquivalent: ""
         )
         requestFullDisk.target = self
 
         let openFullDisk = NSMenuItem(
-            title: "Open Full Disk Access Settings",
+            title: String(localized: "Open Full Disk Access Settings"),
             action: #selector(openFullDiskAccessSettings),
             keyEquivalent: ""
         )
         openFullDisk.target = self
 
         let openDevTools = NSMenuItem(
-            title: "Open Developer Tools Settings",
+            title: String(localized: "Open Developer Tools Settings"),
             action: #selector(openDeveloperToolsSettingsFromMenu),
             keyEquivalent: ""
         )
@@ -1342,7 +1342,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     @objc private func exportLogs() {
         let savePanel = NSSavePanel()
         savePanel.nameFieldStringValue = "Atoll_Logs.zip"
-        savePanel.title = "Export Logs & Crash Reports"
+        savePanel.title = String(localized: "Export Logs & Crash Reports")
         
         savePanel.begin { response in
             guard response == .OK, let url = savePanel.url else { return }
@@ -1692,7 +1692,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
                 defer: false
             )
             window.center()
-            window.title = "Onboarding"
+            window.title = String(localized: "Onboarding")
             window.titlebarAppearsTransparent = true
             window.titleVisibility = .hidden
             window.contentView = NSHostingView(rootView: OnboardingView(

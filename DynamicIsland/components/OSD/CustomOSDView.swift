@@ -201,6 +201,16 @@ enum OSDMaterial: String, CaseIterable, Defaults.Serializable {
     case solidDark = "Solid Dark"
     case solidLight = "Solid Light"
     case solidAuto = "Solid Auto"
+
+    var localizedName: String {
+        switch self {
+        case .frosted: return String(localized: "Frosted Glass")
+        case .liquid: return String(localized: "Liquid Glass")
+        case .solidDark: return String(localized: "Solid Dark")
+        case .solidLight: return String(localized: "Solid Light")
+        case .solidAuto: return String(localized: "Solid Auto")
+        }
+    }
 }
 
 // MARK: - OSD Icon Color Style Enum
@@ -214,6 +224,19 @@ enum OSDIconColorStyle: String, CaseIterable, Defaults.Serializable {
     case blackTransparent = "Black (Transparent)"
     case auto = "Auto"
     case autoTransparent = "Auto (Transparent)"
+
+    var localizedName: String {
+        switch self {
+        case .white: return String(localized: "White")
+        case .whiteTransparent: return String(localized: "White (Transparent)")
+        case .lightGray: return String(localized: "Light Gray")
+        case .darkGray: return String(localized: "Dark Gray")
+        case .black: return String(localized: "Black")
+        case .blackTransparent: return String(localized: "Black (Transparent)")
+        case .auto: return String(localized: "Auto")
+        case .autoTransparent: return String(localized: "Auto (Transparent)")
+        }
+    }
 }
 
 #endif
